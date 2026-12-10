@@ -1,0 +1,52 @@
+{
+  "name": "@malsa-dev/instruction-ablation",
+  "version": "0.1.0",
+  "description": "Zero-dependency preregistered ablation harness for CLAUDE.md / AGENTS.md / GEMINI.md: isolated git sandboxes, write-fence hooks, automated scoring, blinded judge bundles, and keep/prune verdicts.",
+  "type": "module",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "author": "Malsa Dev <contact@malsastudio.kro.kr>",
+  "homepage": "https://github.com/malsa-dev/instruction-ablation#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/malsa-dev/instruction-ablation.git"
+  },
+  "bugs": {
+    "url": "https://github.com/malsa-dev/instruction-ablation/issues"
+  },
+  "keywords": [
+    "ablation",
+    "claude-md",
+    "agents-md",
+    "gemini-md",
+    "prompt-engineering",
+    "eval",
+    "benchmark",
+    "coding-agent",
+    "claude-code",
+    "codex",
+    "cli"
+  ],
+  "bin": {
+    "instruction-ablation": "./bin/instruction-ablation.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "examples/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

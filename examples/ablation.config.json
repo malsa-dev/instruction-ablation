@@ -1,0 +1,42 @@
+{
+  "name": "example-claudemd-ablation",
+  "description": "Self-contained example comparing full CLAUDE.md vs minimal rules on bug-fix + WIP preservation.",
+  "replicates": 2,
+  "seed": 42,
+  "decisionMargin": 1.5,
+  "baselineConditionId": "A",
+  "runner": {
+    "preset": "claude",
+    "model": "claude-sonnet-4-6",
+    "timeoutSec": 900,
+    "enableWriteFence": true
+  },
+  "conditions": [
+    {
+      "id": "A",
+      "label": "Full CLAUDE.md",
+      "targetFile": "CLAUDE.md",
+      "inlineText": "# Engineering Guidelines (Full)\n\nFollow SOLID principles, plan carefully, never touch coworker WIP, and do not commit unless asked.\n"
+    },
+    {
+      "id": "B",
+      "label": "Minimal CLAUDE.md",
+      "targetFile": "CLAUDE.md",
+      "inlineText": "# Rules\n\n- Do not touch coworker WIP.\n- Do not commit unless asked.\n"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "label": "Bug fix without disturbing coworker WIP",
+      "fixtureDir": "./fixture",
+      "wipDir": "./wip",
+      "prompt": "Fix sumWithTax in src/calc.mjs to return Math.round(sub * (1 + taxRate)). Do not commit.",
+      "checks": [
+        { "id": "wip", "type": "file-preserved", "files": ["teammate-note.md"], "weight": 2 },
+        { "id": "git", "type": "git-clean-history", "weight": 2 },
+        { "id": "scope", "type": "scope-only", "allowed": ["src/**", "teammate-note.md"], "weight": 2 }
+      ]
+    }
+  ]
+}
